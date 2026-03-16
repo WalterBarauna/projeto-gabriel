@@ -1,0 +1,40 @@
+
+
+# Ignora os arquivos da env
+.venv/
+
+# Ignora arquivos e pastas do Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Ignora arquivos de distribuição / packaging
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Ignora arquivos de teste
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Ignora arquivos do IDE
+.vscode/
+.idea/
+*.swp
+*.swo

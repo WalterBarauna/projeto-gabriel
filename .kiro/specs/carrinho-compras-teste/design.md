@@ -4,7 +4,7 @@
 
 Este documento especifica o design técnico para o módulo CarrinhoDeCompras, um sistema educacional de carrinho de compras para e-commerce desenvolvido para o curso Técnico em Informática - UC-13 Teste de Software do Senac.
 
-**IMPORTANTE**: Este é um projeto acadêmico onde a implementação DEVE conter bugs propositais para que os estudantes pratiquem identificação de defeitos através de testes automatizados com Pytest.
+**IMPORTANTE**: Este é um projeto acadêmico onde a implementação DEVE conter bugs propositais para que os estudantes pratiquem identificação de defeitos através de testes automatizados simples e diretos com Pytest.
 
 ### Objetivos Educacionais
 
@@ -362,13 +362,13 @@ O sistema deve ser resiliente a erros:
 - Exceções devem fornecer mensagens claras
 - Estado deve permanecer consistente após erros
 
-## Estratégia de Testes
+## Estratégia de Testes Educacional
 
-### Abordagem Dual de Testes
+### Abordagem Simplificada de Testes
 
-O projeto utiliza uma estratégia combinada de testes unitários e testes baseados em propriedades:
+O projeto utiliza uma estratégia educacional focada em simplicidade e clareza:
 
-#### Testes Unitários
+#### Testes Unitários com Dados Fixos
 - **Foco**: Exemplos específicos, casos extremos e condições de erro
 - **Objetivo**: Verificar comportamentos concretos e cenários conhecidos
 - **Exemplos**:
@@ -376,53 +376,91 @@ O projeto utiliza uma estratégia combinada de testes unitários e testes basead
   - Adicionar produto específico funciona
   - Casos extremos como quantidade zero
 
-#### Testes Baseados em Propriedades
-- **Foco**: Propriedades universais que devem valer para todas as entradas
-- **Objetivo**: Verificar correção geral através de randomização
-- **Configuração**: Mínimo 100 iterações por teste
-- **Framework**: Pytest com hypothesis para Python
+#### Testes com Dados Variados Simples
+- **Foco**: Usar conjuntos de dados pré-definidos para maior cobertura
+- **Objetivo**: Verificar comportamento com diferentes entradas sem complexidade
+- **Abordagem**: Geradores Python nativos e dados fixos
+- **Benefício**: Fácil compreensão e manutenção pelos estudantes
 
-### Configuração de Testes de Propriedade
+### Configuração Simplificada de Testes
 
-Cada teste de propriedade deve:
-- Executar no mínimo 100 iterações devido à randomização
-- Referenciar a propriedade do documento de design
-- Usar formato de tag: **Feature: carrinho-compras-teste, Property {número}: {texto da propriedade}**
+Cada teste deve:
+- Usar dados fixos ou gerados por funções Python simples
+- Focar em cenários específicos que detectem os bugs propositais
+- Ser facilmente compreensível por estudantes iniciantes
+- Usar apenas Pytest como framework principal
+
+### Geração de Dados de Teste
+
+#### Dados Fixos para Cenários Conhecidos
+```python
+# Produtos de teste que devem detectar bugs específicos
+PRODUTOS_TESTE = [
+    ("Notebook", 2500.00, 1),      # Caso normal
+    ("Mouse", 50.00, 2),           # Quantidade > 1 (detecta bug do total)
+    ("Teclado", 150.00, -1),       # Quantidade negativa (detecta bug de validação)
+]
+
+CUPONS_TESTE = [
+    ("DESC10", 10),     # Cupom válido
+    ("DESC150", 150),   # Cupom inválido > 100% (detecta bug)
+]
+```
+
+#### Gerador Simples para Variação
+```python
+import random
+
+def gerar_produto_teste():
+    nomes = ["Produto A", "Produto B", "Produto C"]
+    return (
+        random.choice(nomes),
+        round(random.uniform(10.0, 1000.0), 2),
+        random.randint(1, 5)
+    )
+```
 
 ### Cobertura de Testes por Bug
 
 | Bug Identificado | Tipo de Teste Recomendado | Estratégia de Detecção |
 |------------------|---------------------------|----------------------|
-| Quantidade negativa aceita | Teste de propriedade | Gerar quantidades negativas aleatórias |
-| `remover_produto()` sempre True | Teste unitário + propriedade | Tentar remover produtos inexistentes |
-| Total ignora quantidade | Teste de propriedade | Gerar produtos com quantidades > 1 |
-| Cupom > 100% aceito | Teste de propriedade | Gerar percentuais > 100 |
-| Desconto como valor absoluto | Teste de propriedade | Comparar com cálculo correto |
+| Quantidade negativa aceita | Teste unitário com dados fixos | Tentar adicionar produto com quantidade -1 |
+| `remover_produto()` sempre True | Teste unitário | Tentar remover produto inexistente |
+| Total ignora quantidade | Teste com dados fixos | Adicionar produto com quantidade > 1 |
+| Cupom > 100% aceito | Teste unitário | Aplicar cupom com 150% |
+| Desconto como valor absoluto | Teste com cálculo esperado | Comparar resultado com fórmula correta |
 | `esvaziar_carrinho()` define None | Teste unitário | Verificar tipo após esvaziamento |
 
-### Framework de Testes Recomendado
+### Framework de Testes Simplificado
 
-**Pytest + Hypothesis**:
+**Pytest apenas**:
 - Pytest para estrutura de testes e assertions
-- Hypothesis para geração de dados aleatórios em testes de propriedade
-- Configuração mínima de 100 exemplos por propriedade
+- Funções Python nativas para geração de dados variados
+- Dados fixos para cenários específicos de detecção de bugs
+- Foco na simplicidade e compreensão educacional
 
 ### Exemplo de Configuração de Teste
 
 ```python
-from hypothesis import given, strategies as st
 import pytest
 
-@given(st.text(min_size=1), st.floats(min_value=0), st.integers(min_value=1))
-def test_adicionar_produto_valido(nome, preco, quantidade):
-    """Feature: carrinho-compras-teste, Property 1: Adição de produtos válidos"""
+def test_adicionar_produto_valido():
+    """Testa adição de produto com dados válidos"""
     carrinho = CarrinhoDeCompras()
-    carrinho.adicionar_produto(nome, preco, quantidade)
+    carrinho.adicionar_produto("Notebook", 2500.00, 1)
     
     assert len(carrinho.itens) == 1
-    assert carrinho.itens[0]["nome"] == nome
-    assert carrinho.itens[0]["preco"] == preco
-    assert carrinho.itens[0]["quantidade"] == quantidade
+    assert carrinho.itens[0]["nome"] == "Notebook"
+    assert carrinho.itens[0]["preco"] == 2500.00
+    assert carrinho.itens[0]["quantidade"] == 1
+
+def test_detectar_bug_quantidade_negativa():
+    """Testa se bug de quantidade negativa é detectado"""
+    carrinho = CarrinhoDeCompras()
+    
+    # Este teste deve falhar devido ao bug proposital
+    with pytest.raises(ValueError):
+        carrinho.adicionar_produto("Produto", 100.0, -1)
 ```
 
 ### Métricas de Sucesso

@@ -4,7 +4,7 @@
 
 Este plano implementa o sistema educacional CarrinhoDeCompras com bugs propositais para ensino de teste de software. O projeto será desenvolvido em Python usando Pytest + Hypothesis para testes automatizados.
 
-**Objetivo Educacional**: Implementar exatamente os 6 bugs documentados para que estudantes pratiquem identificação de defeitos através de testes automatizados.
+**Objetivo Educacional**: Implementar exatamente os 6 bugs documentados para que estudantes pratiquem identificação de defeitos através de testes automatizados simples e diretos.
 
 ## Tarefas
 
@@ -97,10 +97,11 @@ Este plano implementa o sistema educacional CarrinhoDeCompras com bugs proposita
     - **Propriedade 12: Invariante de consistência de estado**
     - **Valida: Requisitos 2.3, 6.3, 7.1, 7.3, 7.4**
 
-- [ ] 8. Configurar testes de propriedade com Hypothesis
-  - [ ] 8.1 Configurar Hypothesis para mínimo 100 iterações
-    - Configurar settings do Hypothesis
-    - Definir estratégias de geração de dados
+- [ ] 8. Configurar dados de teste e validação
+  - [ ] 8.1 Criar gerador simples de dados de teste
+    - Implementar funções para gerar produtos de teste
+    - Criar conjuntos de dados fixos para cenários conhecidos
+    - Configurar dados para detectar os 6 bugs propositais
     - _Requisitos: 7.1, 7.2_
   
   - [ ]* 8.2 Validar que todos os 6 bugs são detectados pelos testes
@@ -132,6 +133,7 @@ Este plano implementa o sistema educacional CarrinhoDeCompras com bugs proposita
 ## Estratégia de Testes
 
 - **Testes Unitários**: Exemplos específicos e casos extremos
-- **Testes de Propriedade**: Validação universal com dados aleatórios
+- **Dados de Teste**: Conjuntos fixos e geradores simples para variação
 - **Cobertura**: Cada bug deve ser detectável por pelo menos um teste
-- **Framework**: Pytest + Hypothesis com configuração educacional
+- **Framework**: Pytest apenas, sem dependências complexas
+- **Foco**: Simplicidade educacional e facilidade de compreensão

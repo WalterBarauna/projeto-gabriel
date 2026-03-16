@@ -68,8 +68,8 @@ Este plano implementa o sistema educacional CarrinhoDeCompras com bugs proposita
     - **Propriedade 9: Cálculo correto do desconto**
     - **Valida: Requisitos 4.4, 4.5**
 
-- [ ] 6. Implementar método de esvaziamento com bug
-  - [ ] 6.1 Implementar método esvaziar_carrinho
+- [x] 6. Implementar método de esvaziamento com bug
+  - [x] 6.1 Implementar método esvaziar_carrinho
     - **BUG PROPOSITAL**: Definir itens como None em vez de lista vazia
     - _Requisitos: 5.1, 5.2, 5.3, 5.4_
   

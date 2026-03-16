@@ -18,6 +18,7 @@ class CarrinhoDeCompras:
     - Bug 3: calcular_total não considera quantidade dos produtos (soma apenas preços)
     - Bug 4: aplicar_cupom não valida percentuais > 100
     - Bug 5: total_com_desconto subtrai valor absoluto em vez de percentual
+    - Bug 6: esvaziar_carrinho define itens como None em vez de lista vazia
     
     Atributos:
         itens (list): Lista de produtos no carrinho
@@ -149,3 +150,16 @@ class CarrinhoDeCompras:
         # BUG PROPOSITAL: Subtrai valor absoluto em vez de calcular percentual
         # A implementação correta seria: return total * (1 - self.desconto / 100)
         return total - self.desconto  # Subtrai valor absoluto incorretamente
+    
+    def esvaziar_carrinho(self):
+        """
+        Esvazia completamente o carrinho de compras.
+        
+        Remove todos os itens do carrinho, mantendo o desconto aplicado.
+        
+        Note:
+            BUG PROPOSITAL: Define itens como None em vez de lista vazia
+        """
+        # BUG PROPOSITAL: Define self.itens como None em vez de lista vazia
+        # A implementação correta seria: self.itens = []
+        self.itens = None  # Define como None incorretamente

@@ -78,7 +78,7 @@ Este plano implementa o sistema educacional CarrinhoDeCompras com bugs proposita
     - **Valida: Requisitos 5.1, 5.2, 5.3, 5.4**
 
 - [ ] 7. Criar suíte completa de testes unitários
-  - [ ] 7.1 Implementar testes unitários básicos fornecidos
+  - [x] 7.1 Implementar testes unitários básicos fornecidos
     - Criar arquivo test_carrinho.py com testes iniciais
     - Implementar todos os testes do projeto.md
     - _Requisitos: 7.1, 7.2, 7.3, 7.4_

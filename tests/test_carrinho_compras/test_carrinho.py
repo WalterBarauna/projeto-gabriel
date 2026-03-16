@@ -12,6 +12,37 @@ Bugs esperados que devem ser detectados pelos testes:
 4. aplicar_cupom() não valida percentuais > 100
 5. total_com_desconto() subtrai valor absoluto em vez de percentual
 6. esvaziar_carrinho() define itens como None
+
+
+TESTES ORIGINAIS DO PROJETO ACADÊMICO (Fornecidos no enunciado):
+- test_carrinho_inicia_vazio()
+- test_adicionar_produto_com_dados_validos()
+- test_adicionar_produto_com_preco_negativo()
+- test_remover_produto_existente()
+- test_remover_produto_inexistente_deve_retornar_false() [Bug 2]
+- test_calcular_total_com_um_item()
+- test_calcular_total_considerando_quantidade() [Bug 3]
+- test_aplicar_cupom_valido()
+- test_total_com_desconto_percentual() [Bug 5]
+- test_esvaziar_carrinho() [Bug 6]
+
+TESTES EXPANDIDOS (Adicionados conforme desafios propostos):
+- test_adicionar_produto_com_quantidade_negativa() [Bug 1]
+- test_adicionar_produto_com_quantidade_zero()
+- test_calcular_total_com_multiplos_produtos() [Bug 3]
+- test_calcular_total_carrinho_vazio()
+- test_aplicar_cupom_negativo()
+- test_aplicar_cupom_acima_de_100() [Bug 4]
+- test_total_com_desconto_sem_cupom()
+- test_comportamento_apos_esvaziar_carrinho() [Bug 6]
+- test_total_apos_esvaziar_carrinho() [Bug 6]
+- test_estrutura_interna_consistente()
+- test_multiplos_produtos_mesmo_nome()
+- test_desconto_preservado_apos_operacoes()
+
+Os testes originais do projeto acadêmico incluíam alguns que detectam bugs propositais,
+enquanto os testes expandidos cobrem os desafios sugeridos e cenários adicionais
+para garantir cobertura completa da funcionalidade.
 """
 
 import pytest
@@ -42,7 +73,8 @@ def test_adicionar_produto_com_preco_negativo():
     with pytest.raises(ValueError):
         carrinho.adicionar_produto("Teclado", -50.0, 1)
 
-
+# (DESAFIO)
+# ====================================================================================
 def test_adicionar_produto_com_quantidade_negativa():
     """
     Testa se quantidade negativa gera exceção.

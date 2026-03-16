@@ -97,8 +97,8 @@ Este plano implementa o sistema educacional CarrinhoDeCompras com bugs proposita
     - **Propriedade 12: Invariante de consistência de estado**
     - **Valida: Requisitos 2.3, 6.3, 7.1, 7.3, 7.4**
 
-- [ ] 8. Configurar dados de teste e validação
-  - [ ] 8.1 Criar gerador simples de dados de teste
+- [x] 8. Configurar dados de teste e validação
+  - [x] 8.1 Criar gerador simples de dados de teste
     - Implementar funções para gerar produtos de teste
     - Criar conjuntos de dados fixos para cenários conhecidos
     - Configurar dados para detectar os 6 bugs propositais
